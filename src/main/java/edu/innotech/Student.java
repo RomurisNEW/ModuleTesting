@@ -1,43 +1,64 @@
 package edu.innotech;
 
-import lombok.*;
-
-import java.sql.Connection;
-import java.sql.DriverManager;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-@ToString
-@EqualsAndHashCode
 public class Student {
-
-    @Setter
-    StudentRepo repo;
-
-    @Getter
-    @Setter
     private String name;
-    private List<Integer> marks = new ArrayList<>();
+    private List<Integer> grades= new ArrayList<>();
 
     public Student(String name) {
         this.name = name;
     }
 
-    public void addMark(int mark) {
-        if (mark < 2 || mark > 5) throw new IllegalArgumentException("wrong mark" + mark);
-        marks.add(mark);
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public List<Integer> getMarks() {
-        return new ArrayList<>(marks);
+    public String getName() {
+        return name;
     }
 
-    @SneakyThrows
-    public int raiting() {
-        return repo.getRaintingForGradeSum(
-        marks.stream()
-                .mapToInt(x -> x)
-                .sum()
-        );
+    public List<Integer> getGrades() {
+        return new ArrayList<>(grades);
+    }
+
+    public void addGrade(int grade) {
+        if (grade < 2 || grade > 5) {
+            throw new IllegalArgumentException(grade + " is wrong grade");
+        }
+        grades.add(grade);
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 13 * hash + Objects.hashCode(this.name);
+        hash = 13 * hash + Objects.hashCode(this.grades);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Student other = (Student) obj;
+        if (!Objects.equals(this.name, other.name)) {
+            return false;
+        }
+        return Objects.equals(this.grades, other.grades);
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" + "name=" + name + ", marks=" + grades + '}';
     }
 }
