@@ -109,21 +109,21 @@ public class StudentTest {
     @DisplayName("Проверка имени с самим собой")
     void equalsSameObject(){
         Student st = new Student("Roman");
-        assertTrue(st.equals(st));
+        assertEquals(st, st);
     }
 
     @Test
     @DisplayName("Проверка на с другим классом")
     void equalsDifferentClass(){
         Student st = new Student("Roman");
-        assertFalse(st.equals("Roman"));
+        assertNotEquals("Roman", st);
     }
 
     @Test
     @DisplayName("Проверка на null")
     void equalsNull(){
         Student st = new Student("Roman");
-        assertFalse(st.equals(null));
+        assertNotEquals(null, st);
     }
 
 
